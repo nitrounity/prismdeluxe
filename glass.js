@@ -19,17 +19,21 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const glassed = (host) => ({ init() { host.classList.add('glassed'); } });
 
+  // liquidGL's page rasteriser can't draw gradient-clipped text and paints
+  // the whole gradient as a block, so leave the gradient headings out.
+  document.querySelectorAll('.hero h1').forEach((el) => el.setAttribute('data-liquid-ignore', ''));
+
   const nav = document.querySelector('nav.top');
   if (nav) {
     lensIn(nav);
     liquidGL({
       ...shared,
       target: 'nav.top > .lens',
-      refraction: 0.012,
-      aberration: 0.6,
-      bevelDepth: 0.06,
-      bevelWidth: 0.2,
-      frost: 1.5,
+      refraction: 0,
+      aberration: 0,
+      bevelDepth: 0.05,
+      bevelWidth: 0.22,
+      frost: 2,
       specular: !calm,
       tint: 'rgba(10, 10, 26, 0.35)',
       on: glassed(nav),
@@ -42,9 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
     liquidGL({
       ...shared,
       target: '.float-cta > .lens',
-      refraction: 0.02,
-      aberration: 1,
-      bevelDepth: 0.1,
+      refraction: 0.01,
+      aberration: 0.25,
+      bevelDepth: 0.08,
       bevelWidth: 0.24,
       frost: 4,
       specular: !calm,
