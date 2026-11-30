@@ -46,14 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
       aberration: 1,
       bevelDepth: 0.1,
       bevelWidth: 0.24,
-      frost: 1,
+      frost: 4,
       specular: !calm,
       interaction: calm ? 'none' : 'fluid',
       interactionStrength: 0.5,
       interactionRadius: 0.6,
       interactionViscosity: 0.5,
       magnify: 1.04,
-      tint: 'rgba(40, 110, 255, 0.38)',
+      tint: 'rgba(56, 128, 255, 0.62)',
       on: glassed(pill),
     });
   }
