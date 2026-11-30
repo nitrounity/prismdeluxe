@@ -1,27 +1,45 @@
 // Real liquid glass on the nav pill and the floating Coming soon pill, using
 // liquidGL (MIT, NaughtyDuk; vendor/liquidGL-LICENSE.txt). Browsers without
 // WebGPU or WebGL keep the CSS frosted glass from style.css.
+//
+// liquidGL makes its target ignore clicks, so the glass goes on an empty
+// .lens layer behind each pill's content and the links stay clickable.
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof liquidGL !== 'function') return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shared = { snapshot: 'body', resolution: 2, zIndex: 50, reveal: 'fade', shadow: true };
 
-  liquidGL({
-    ...shared,
-    target: 'nav.top',
-    refraction: 0.012,
-    aberration: 0.6,
-    bevelDepth: 0.06,
-    bevelWidth: 0.2,
-    frost: 1.5,
-    specular: !calm,
-    tint: 'rgba(10, 10, 26, 0.35)',
-  });
+  const lensIn = (host) => {
+    const lens = document.createElement('div');
+    lens.className = 'lens';
+    host.prepend(lens);
+    return lens;
+  };
+  const glassed = (host) => ({ init() { host.classList.add('glassed'); } });
 
-  if (document.querySelector('.float-cta')) {
+  const nav = document.querySelector('nav.top');
+  if (nav) {
+    lensIn(nav);
     liquidGL({
       ...shared,
-      target: '.float-cta',
+      target: 'nav.top > .lens',
+      refraction: 0.012,
+      aberration: 0.6,
+      bevelDepth: 0.06,
+      bevelWidth: 0.2,
+      frost: 1.5,
+      specular: !calm,
+      tint: 'rgba(10, 10, 26, 0.35)',
+      on: glassed(nav),
+    });
+  }
+
+  const pill = document.querySelector('.float-cta');
+  if (pill) {
+    lensIn(pill);
+    liquidGL({
+      ...shared,
+      target: '.float-cta > .lens',
       refraction: 0.02,
       aberration: 1,
       bevelDepth: 0.1,
@@ -34,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       interactionViscosity: 0.5,
       magnify: 1.04,
       tint: 'rgba(40, 110, 255, 0.38)',
+      on: glassed(pill),
     });
   }
 });
