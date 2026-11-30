@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Prism Deluxe</title>
+  <meta name="description" content="How Prism Deluxe handles your data.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <a href="./"><img src="icon.png" alt="Prism Deluxe"></a>
+      <span>Prism Deluxe</span>
+    </header>
+
+    <h1 class="page">Privacy Policy</h1>
+    <p class="updated">Last updated November 30, 2026</p>
+
+    <p>Prism Deluxe ("the app") is a Game Boy Advance emulator for Android. This policy explains what data the app handles and why. In short: your games and saves stay on your device unless you choose to sync them to your own Google Drive. The app has no ads, no analytics, and no tracking, and the developer does not run any server that receives your data.</p>
+
+    <h2>Data that stays on your device</h2>
+    <ul>
+      <li><strong>Games you import.</strong> Game files you choose are copied into the app's private storage. They are never uploaded anywhere.</li>
+      <li><strong>Saves, save states, cheats, and settings.</strong> Stored in the app's private storage on your device.</li>
+      <li><strong>Game identification.</strong> To show a game's title and box art, the app computes a fingerprint (hash) of the game file on your device and looks it up in a local copy of a game database.</li>
+    </ul>
+
+    <h2>Optional sync with Google Drive</h2>
+    <p>If you choose to sign in with Google in Settings, the app uses your Google account to sync your saves and save states.</p>
+    <ul>
+      <li><strong>What is accessed.</strong> Only the app's own hidden folder in your Google Drive (the <code>drive.appdata</code> permission). The app cannot see, read, or change any of your other Drive files.</li>
+      <li><strong>What is stored there.</strong> Your save files and save states, with the name, type, and dates of each save state. Game files are not uploaded.</li>
+      <li><strong>Your email address.</strong> Kept on your device only, to show which account is signed in.</li>
+      <li><strong>Where it goes.</strong> Directly between your device and Google. The developer never receives or has access to this data. Google's handling of it is covered by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+    </ul>
+    <p>Prism Deluxe's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Network connections</h2>
+    <ul>
+      <li><strong>Google</strong>, for sign-in and Drive sync, only if you sign in.</li>
+      <li><strong>GitHub</strong>, once, to download the open game database (OpenVGDB) used to identify games.</li>
+      <li><strong>Image hosts listed in that database</strong>, to download box art for games you import. These requests contain no personal information, but like any web request they reveal your device's IP address to that host.</li>
+      <li><strong>Link Play</strong> connects directly to another device on your local network that you choose. Nothing passes through a server.</li>
+    </ul>
+
+    <h2>Sharing</h2>
+    <p>The developer does not sell, share, or receive your personal data. The app contains no advertising or analytics software.</p>
+
+    <h2>Deleting your data</h2>
+    <ul>
+      <li>Signing out in Settings removes the app's access to your Google account.</li>
+      <li>To delete synced saves from Google Drive, open Google Drive on the web, go to Settings, then Manage apps, find Prism Deluxe, and choose Delete hidden app data.</li>
+      <li>Uninstalling the app, or clearing its storage, deletes everything it stored on your device.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children under 13 and does not knowingly collect personal information from them.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or the app can be raised on the <a href="https://github.com/nitrounity/prismdeluxe/issues">Prism Deluxe support page</a>.</p>
+
+    <footer>
+      <a href="./">Home</a>
+      <a href="https://github.com/nitrounity/prismdeluxe/issues">Contact and support</a>
+      <span>Not affiliated with or endorsed by Nintendo.</span>
+    </footer>
+  </div>
+</body>
+</html>
