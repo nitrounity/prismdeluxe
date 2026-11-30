@@ -7,7 +7,8 @@
  * Version: v3.0.0
  *
  * Modified for Prism Deluxe: the frost blur samples an even golden-angle
- * spiral instead of random jitter (both shaders), to remove the grain.
+ * spiral instead of random jitter (both shaders), to remove the grain; and
+ * the page rasteriser paints gradient text (background-clip: text).
  */
 
 (() => {
@@ -1337,6 +1338,9 @@
       const images = style.backgroundImage;
       const hasImages = images && images !== "none";
       if (isTransparent(style.backgroundColor) && !hasImages) return;
+      // Prism Deluxe change: a text-clipped background is painted through
+      // the glyphs in text(), not as a box.
+      if (/\btext\b/.test(style.backgroundClip || "")) return;
 
       const clipList = splitTopLevel(style.backgroundClip || "border-box");
       const clipBox = boxFor(clipList[clipList.length - 1], node, style);
@@ -1595,7 +1599,11 @@
       const style = node.style;
       const ctx = this.ctx;
       const strokeWidth = parseFloat(style.webkitTextStrokeWidth) || 0;
-      if (isTransparent(style.color) && strokeWidth <= 0) return;
+      // Prism Deluxe change: gradient text (background-clip: text).
+      const clipText =
+        /\btext\b/.test(style.backgroundClip || "") &&
+        /gradient\(/.test(style.backgroundImage || "");
+      if (isTransparent(style.color) && strokeWidth <= 0 && !clipText) return;
 
       this.setClips(node.clips);
       this.space(node.m);
@@ -1615,6 +1623,22 @@
       ctx.textAlign = rtl ? "right" : "left";
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = style.color;
+      if (clipText) {
+        try {
+          const b = boxFor("border-box", node, style);
+          const size = (style.backgroundSize || "").trim().split(/\s+/)[0];
+          const gw = /%$/.test(size) ? (b.w * parseFloat(size)) / 100 : b.w;
+          const made = makeGradient(
+            ctx,
+            splitTopLevel(style.backgroundImage)[0],
+            b.x,
+            b.y,
+            gw,
+            b.h,
+          );
+          if (made) ctx.fillStyle = made.gradient;
+        } catch (e) {}
+      }
 
       const strokeColor = style.webkitTextStrokeColor;
       const strokeFirst = (style.paintOrder || "").indexOf("stroke") === 0;

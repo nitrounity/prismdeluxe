@@ -32,10 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const glassed = (host) => ({ init() { host.classList.add('glassed'); } });
 
-  // liquidGL's page rasteriser can't draw gradient-clipped text and paints
-  // the whole gradient as a block, so leave the gradient headings out.
-  document.querySelectorAll('.hero h1').forEach((el) => el.setAttribute('data-liquid-ignore', ''));
-
   const nav = document.querySelector('nav.top');
   if (nav) {
     lensIn(nav);
