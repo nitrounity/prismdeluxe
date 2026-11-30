@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
       interactionRadius: 0.6,
       interactionViscosity: 0.5,
       magnify: 1.04,
-      tint: 'rgba(56, 128, 255, 0.62)',
+      tint: null, // tint multiplies, so it only darkens; the blue is a CSS glaze above the lens
       on: glassed(pill),
     });
   }

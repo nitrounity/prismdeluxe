@@ -99,6 +99,13 @@ nav.top > .wrap, .float-cta > .dot, .float-cta > .label { position: relative; z-
 nav.top.glassed, .float-cta.glassed {
   background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
 }
+.float-cta.glassed { border-color: transparent; }
+.float-cta.glassed::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(40, 150, 255, 0.55), rgba(12, 44, 230, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.float-cta.glassed { box-shadow: 0 14px 40px rgba(10, 60, 240, 0.35); }
 
 /* stars that sweep across the hero, like the app's Game Paused prompt */
 .stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
