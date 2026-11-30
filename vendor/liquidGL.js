@@ -5,6 +5,9 @@
  * Author: NaughtyDuk© – https://liquidgl.naughtyduk.com
  * Licence: MIT
  * Version: v3.0.0
+ *
+ * Modified for Prism Deluxe: the frost blur samples an even golden-angle
+ * spiral instead of random jitter (both shaders), to remove the grain.
  */
 
 (() => {
@@ -3096,11 +3099,13 @@
           if (u_frost > 0.0) {
               float radius = u_frost * 4.0;
               vec4 sum = vec4(0.0);
-              const int SAMPLES = 16;
+              // Prism Deluxe change: an even golden-angle spiral instead of
+              // random jitter, so the frost is smooth rather than grainy.
+              const int SAMPLES = 32;
 
               for (int i = 0; i < SAMPLES; i++) {
-                  float angle = random(v_uv + float(i)) * 6.283185;
-                  float dist = sqrt(random(v_uv - float(i))) * radius;
+                  float angle = float(i) * 2.39996323;
+                  float dist = sqrt((float(i) + 0.5) / float(SAMPLES)) * radius;
                   vec2 foff = vec2(cos(angle), sin(angle)) * texel * dist;
                   if (u_aberration > 0.0) {
                       sum.r += sampleSource(sampleUV + foff - chroma).r;
@@ -3877,10 +3882,12 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
     let radius = u.frost * 4.0;
     var sum = vec4<f32>(0.0);
 
-    for (var i = 0; i < 16; i = i + 1) {
+    // Prism Deluxe change: an even golden-angle spiral instead of random
+    // jitter, so the frost is smooth rather than grainy.
+    for (var i = 0; i < 32; i = i + 1) {
       let fi = f32(i);
-      let angle = random2(in.uv + vec2<f32>(fi)) * 6.283185;
-      let dist = sqrt(random2(in.uv - vec2<f32>(fi))) * radius;
+      let angle = fi * 2.39996323;
+      let dist = sqrt((fi + 0.5) / 32.0) * radius;
       let foff = vec2<f32>(cos(angle), sin(angle)) * texel * dist;
       if (u.aberration > 0.0) {
         let c0 = sampleSource(sampleUV + foff - chroma);
@@ -3891,7 +3898,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
         sum = sum + sampleSource(sampleUV + foff);
       }
     }
-    refrCol = sum / 16.0;
+    refrCol = sum / 32.0;
   } else {
     refrCol = sampleSource(sampleUV);
     refrCol = refrCol + sampleSource(sampleUV + vec2<f32>(texel.x, 0.0));

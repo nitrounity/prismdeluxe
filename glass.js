@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     aberration: 0.15,
     bevelDepth: 0.24,
     bevelWidth: 0.26,
-    frost: 6,
+    frost: 4,
     magnify: 1,
     tint: null,
   };
