@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prism Deluxe</title>
-  <meta name="description" content="Prism Deluxe is a Game Boy Advance emulator for Android with liquid glass design, save sync to your own Google Drive, and controller support.">
+  <meta name="description" content="Prism Deluxe is a Game Boy Advance emulator for Android with a liquid glass design, save sync to your own Google Drive, and full controller support.">
+  <meta property="og:title" content="Prism Deluxe">
+  <meta property="og:description" content="Retro gaming, beautifully reimagined.">
+  <meta property="og:image" content="https://nitrounity.github.io/prismdeluxe/icon.png">
+  <meta name="theme-color" content="#07070f">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,39 +16,115 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <img src="icon.png" alt="Prism Deluxe icon">
-      <h1>Prism Deluxe</h1>
-      <p>A Game Boy Advance emulator for Android, built to feel at home on a modern phone.</p>
-    </section>
-
-    <div class="cards">
-      <div class="card">
-        <h3>Liquid glass design</h3>
-        <p>A library and pause menu with real refraction, built for touch.</p>
-      </div>
-      <div class="card">
-        <h3>Your saves, your Drive</h3>
-        <p>Optional sync keeps saves and save states in your own Google Drive.</p>
-      </div>
-      <div class="card">
-        <h3>Controller ready</h3>
-        <p>Connect a controller and the on-screen buttons step aside.</p>
-      </div>
-      <div class="card">
-        <h3>Link Play</h3>
-        <p>Link-cable multiplayer between two devices on the same Wi-Fi.</p>
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.png" alt="">Prism Deluxe</a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/nitrounity/prismdeluxe/issues">Support</a>
       </div>
     </div>
+  </nav>
 
-    <p>Prism Deluxe does not include any games. Play games you own the right to play.</p>
+  <header class="hero">
+    <div class="stars" id="stars"></div>
+    <div class="wrap">
+      <div class="icon-wrap"><img src="icon.png" alt="Prism Deluxe icon"></div>
+      <h1>Prism Deluxe</h1>
+      <p class="lede">Retro gaming, beautifully reimagined. A Game Boy Advance emulator for Android, made to feel at home on a modern phone.</p>
+      <div class="cta">
+        <a class="btn primary" href="#features">See what's inside</a>
+        <a class="btn" href="privacy.html">Privacy first</a>
+      </div>
+      <div class="soon">Coming soon to Google Play</div>
+    </div>
+  </header>
 
-    <footer>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="https://github.com/nitrounity/prismdeluxe/issues">Contact and support</a>
-      <span>Not affiliated with or endorsed by Nintendo.</span>
-    </footer>
-  </div>
+  <section class="screens">
+    <div class="wrap">
+      <div class="rail">
+        <figure class="phone"><img src="shots/pause.webp" alt="The pause menu" loading="lazy"><figcaption>Pause menu</figcaption></figure>
+        <figure class="phone"><img src="shots/cheats.webp" alt="The cheat editor" loading="lazy"><figcaption>Cheats</figcaption></figure>
+        <figure class="phone"><img src="shots/settings.webp" alt="Settings with Prism Deluxe Sync" loading="lazy"><figcaption>Sync</figcaption></figure>
+        <figure class="phone"><img src="shots/rename.webp" alt="Renaming a game" loading="lazy"><figcaption>Your library</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="section">Crafted, not just ported</h2>
+      <p class="section-sub">Every screen was designed for touch, for controllers, and for the way you actually play.</p>
+      <div class="grid">
+        <div class="card" style="--tint: rgba(142, 162, 255, 0.22)">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/></svg></div>
+          <h3>Liquid glass design</h3>
+          <p>Real refraction in the library, the pause menu and every prompt, with motion that feels alive.</p>
+        </div>
+        <div class="card" style="--tint: rgba(240, 139, 216, 0.22)">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></div>
+          <h3>Your saves, your Drive</h3>
+          <p>Optional sync keeps saves and save states in a private folder of your own Google Drive.</p>
+        </div>
+        <div class="card" style="--tint: rgba(255, 155, 142, 0.22)">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg></div>
+          <h3>Controllers, done right</h3>
+          <p>Connect a controller and the on-screen buttons step aside. Navigate the whole app without touching the screen.</p>
+        </div>
+        <div class="card" style="--tint: rgba(196, 155, 255, 0.22)">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h4v4H5zM15 15h4v4h-4zM9 7h6v10"/></svg></div>
+          <h3>Link Play</h3>
+          <p>Link-cable multiplayer between two devices on the same Wi-Fi.</p>
+        </div>
+        <div class="card" style="--tint: rgba(145, 168, 255, 0.22)">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+          <h3>Save states</h3>
+          <p>Save anywhere and pick up exactly where you left off, with a picture of every moment.</p>
+        </div>
+        <div class="card" style="--tint: rgba(255, 200, 87, 0.20)">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Cheats and fast forward</h3>
+          <p>Action Replay, Code Breaker and GameShark codes, and fast forward up to 3x.</p>
+        </div>
+      </div>
+
+      <div class="closing">
+        <h2>No ads. No tracking. Ever.</h2>
+        <p>Your games stay on your device. Prism Deluxe has no analytics and no servers watching you play.</p>
+      </div>
+
+      <p class="note">Prism Deluxe does not include any games. Play games you own the right to play. Prism Deluxe is not affiliated with or endorsed by Nintendo.</p>
+
+      <footer>
+        <span>© 2026 NitroUnity</span>
+        <div class="links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/nitrounity/prismdeluxe/issues">Contact and support</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    // A few stars sweeping right across the hero, like the app's Game Paused
+    // prompt. Skipped for people who ask for reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const box = document.getElementById('stars');
+      const colors = ['#c9d3ff', '#f6c9ef', '#ffd2c9', '#ffffff'];
+      for (let i = 0; i < 26; i++) {
+        const s = document.createElement('i');
+        const size = 4 + Math.random() * 9;
+        s.style.width = s.style.height = size + 'px';
+        s.style.top = (8 + Math.random() * 78) + '%';
+        s.style.left = (-10 + Math.random() * 20) + '%';
+        s.style.background = colors[i % colors.length];
+        s.style.setProperty('--o', (0.35 + Math.random() * 0.55).toFixed(2));
+        s.style.animationDuration = (5 + Math.random() * 7) + 's';
+        s.style.animationDelay = (-Math.random() * 12) + 's';
+        box.appendChild(s);
+      }
+    }
+  </script>
 </body>
 </html>
