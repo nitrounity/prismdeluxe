@@ -72,7 +72,7 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 }
 .btn:hover { text-decoration: none; transform: translateY(-2px); background: var(--glass-hi); }
 .btn.primary { background: linear-gradient(135deg, #1a8cff, #0726d6); border-color: rgba(255,255,255,0.18); box-shadow: 0 10px 30px rgba(10, 75, 240, 0.35); }
-.soon { display: inline-block; margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+.soon { display: block; margin-top: 16px; color: var(--muted); font-size: 0.9rem; }
 
 /* stars that sweep across the hero, like the app's Game Paused prompt */
 .stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -100,7 +100,9 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 /* ---------- features ---------- */
 section h2.section { text-align: center; font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 80px 0 10px; letter-spacing: -0.01em; }
 section p.section-sub { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 32rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 .card {
   position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 22px;
   padding: 22px; overflow: hidden; transition: transform .25s, border-color .25s;
