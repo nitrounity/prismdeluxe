@@ -10,7 +10,8 @@
  * spiral instead of random jitter (both shaders), to remove the grain; and
  * the page rasteriser paints gradient text (background-clip: text); and the
  * refraction offset is a fraction of the lens's short side rather than of the
- * whole snapshot (both shaders).
+ * whole snapshot (both shaders); and window.liquidGLPreBlur blurs the snapshot
+ * once with a canvas Gaussian before upload.
  */
 
 (() => {
@@ -5844,7 +5845,28 @@ fn fs() -> @location(0) vec4<f32> {
 
           if (this._destroyed || generation !== (this._captureGeneration || 0))
             return false;
-          if (!this._uploadTexture(snapCanvas, !!backgroundColor)) {
+          // Prism Deluxe change: optionally blur the environment once, with a
+          // real Gaussian, before it is refracted (window.liquidGLPreBlur, CSS
+          // px) -- smooth glass instead of the shader's sampled frost.
+          const preBlur = +window.liquidGLPreBlur || 0;
+          let uploadCanvas = snapCanvas;
+          if (preBlur > 0) {
+            try {
+              const blurred = document.createElement("canvas");
+              blurred.width = snapCanvas.width;
+              blurred.height = snapCanvas.height;
+              const bctx = blurred.getContext("2d");
+              if ("filter" in bctx) {
+                // the sharp copy underneath keeps the canvas edges opaque
+                bctx.drawImage(snapCanvas, 0, 0);
+                bctx.filter = `blur(${preBlur * scale}px)`;
+                bctx.drawImage(snapCanvas, 0, 0);
+                bctx.filter = "none";
+                uploadCanvas = blurred;
+              }
+            } catch (e) {}
+          }
+          if (!this._uploadTexture(uploadCanvas, !!backgroundColor)) {
             throw new Error("liquidGL: snapshot could not be uploaded.");
           }
           return true;

@@ -6,6 +6,8 @@
 // .lens layer behind each pill's content and the links stay clickable.
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof liquidGL !== 'function') return;
+  // the app's environment blur: 6dp, applied before the lens refracts it
+  window.liquidGLPreBlur = 6;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shared = { snapshot: 'body', resolution: 2, zIndex: 50, reveal: 'fade', shadow: true };
   // The app's library glass (LibraryLiquidGlass, the search field): the page
@@ -13,12 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // saturation and the whisper of white are CSS on the lens (style.css),
   // since liquidGL's tint can only darken.
   const APP_GLASS = {
-    // fractions of the pill's height (patched liquidGL; see its header)
-    refraction: 0.06,
-    aberration: 0.15,
-    bevelDepth: 0.35,
-    bevelWidth: 0.24,
-    frost: 4,
+    // fractions of the pill's height (patched liquidGL; see its header).
+    // A wide bevel so the top and bottom rims bend too, not just the ends.
+    refraction: 0.16,
+    aberration: 0.12,
+    bevelDepth: 0.45,
+    bevelWidth: 0.42,
+    frost: 0, // the blur happens once, before refraction (liquidGLPreBlur)
     magnify: 1,
     tint: null,
   };
