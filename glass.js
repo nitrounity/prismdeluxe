@@ -8,6 +8,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof liquidGL !== 'function') return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shared = { snapshot: 'body', resolution: 2, zIndex: 50, reveal: 'fade', shadow: true };
+  // The app's library glass (LibraryLiquidGlass, the search field): the page
+  // behind blurred ~6px, then bent hard through a deep rounded rim. The 1.5x
+  // saturation and the whisper of white are CSS on the lens (style.css),
+  // since liquidGL's tint can only darken.
+  const APP_GLASS = {
+    refraction: 0.02,
+    aberration: 0.15,
+    bevelDepth: 0.24,
+    bevelWidth: 0.26,
+    frost: 6,
+    magnify: 1,
+    tint: null,
+  };
 
   const lensIn = (host) => {
     // keep the pill's own text out of the picture it refracts
@@ -29,14 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     liquidGL({
       ...shared,
       target: 'nav.top > .lens',
-      // liquidGL's own demo defaults: clear glass with a crisp bevel
-      refraction: 0.01,
-      aberration: 0,
-      bevelDepth: 0.08,
-      bevelWidth: 0.15,
-      frost: 0,
+      ...APP_GLASS,
       specular: !calm,
-      tint: 'rgba(8, 8, 22, 0.3)',
       on: glassed(nav),
     });
   }
@@ -47,18 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
     liquidGL({
       ...shared,
       target: '.float-cta > .lens',
-      refraction: 0.01,
-      aberration: 0,
-      bevelDepth: 0.08,
-      bevelWidth: 0.15,
-      frost: 2,
+      ...APP_GLASS,
       specular: !calm,
       interaction: calm ? 'none' : 'fluid',
       interactionStrength: 0.5,
       interactionRadius: 0.6,
       interactionViscosity: 0.5,
-      magnify: 1,
-      tint: null, // tint multiplies, so it only darkens; the blue is a CSS glaze above the lens
       on: glassed(pill),
     });
   }

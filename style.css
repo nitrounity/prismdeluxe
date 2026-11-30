@@ -94,7 +94,13 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 body:has(.float-cta) footer { padding-bottom: 100px; }
 
 /* liquidGL lens layer behind each pill's content (glass.js) */
-nav.top > .lens, .float-cta > .lens { position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
+nav.top > .lens, .float-cta > .lens { position: absolute; inset: 0; border-radius: inherit; z-index: 0; filter: saturate(1.5); }
+/* the whisper of white and hairline rim of the app's search field */
+nav.top.glassed::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
 nav.top > .wrap, .float-cta > .dot, .float-cta > .label { position: relative; z-index: 1; }
 nav.top.glassed, .float-cta.glassed {
   background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
