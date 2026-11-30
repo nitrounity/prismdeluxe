@@ -29,13 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
     liquidGL({
       ...shared,
       target: 'nav.top > .lens',
-      refraction: 0,
+      // liquidGL's own demo defaults: clear glass with a crisp bevel
+      refraction: 0.01,
       aberration: 0,
-      bevelDepth: 0.05,
-      bevelWidth: 0.22,
-      frost: 2,
+      bevelDepth: 0.08,
+      bevelWidth: 0.15,
+      frost: 0,
       specular: !calm,
-      tint: 'rgba(10, 10, 26, 0.35)',
+      tint: 'rgba(8, 8, 22, 0.3)',
       on: glassed(nav),
     });
   }
@@ -47,16 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
       ...shared,
       target: '.float-cta > .lens',
       refraction: 0.01,
-      aberration: 0.25,
+      aberration: 0,
       bevelDepth: 0.08,
-      bevelWidth: 0.24,
-      frost: 4,
+      bevelWidth: 0.15,
+      frost: 2,
       specular: !calm,
       interaction: calm ? 'none' : 'fluid',
       interactionStrength: 0.5,
       interactionRadius: 0.6,
       interactionViscosity: 0.5,
-      magnify: 1.04,
+      magnify: 1,
       tint: null, // tint multiplies, so it only darkens; the blue is a CSS glaze above the lens
       on: glassed(pill),
     });

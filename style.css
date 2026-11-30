@@ -33,14 +33,14 @@ a:hover { text-decoration: underline; }
    (glass.js), and this frosted style is the fallback. */
 nav.top {
   position: sticky; top: 12px; z-index: 50;
-  width: calc(100% - 24px); max-width: 1000px; margin: 12px auto 0;
+  width: max-content; max-width: calc(100% - 24px); margin: 12px auto 0;
   border-radius: 999px;
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   background: rgba(14, 14, 30, 0.55);
   border: 1px solid var(--line);
 }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 22px 0 12px; max-width: none; }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; height: 56px; padding: 0 24px 0 12px; max-width: none; }
 nav.top .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
 nav.top .brand img { width: 32px; height: 32px; border-radius: 8px; }
 nav.top .links { display: flex; gap: 22px; font-size: 0.95rem; }
@@ -192,7 +192,7 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
   nav.top .links { gap: 14px; font-size: 0.9rem; }
-  nav.top .wrap { padding: 0 16px 0 10px; }
+  nav.top .wrap { padding: 0 16px 0 10px; gap: 18px; }
   nav.top .brand { font-size: 0.95rem; }
   .float-cta { bottom: 16px; padding: 12px 20px 12px 16px; font-size: 0.95rem; }
   .hero { padding-top: 64px; }
