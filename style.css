@@ -86,7 +86,7 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 .screens { padding: 40px 0 20px; }
 .rail { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; max-width: 720px; margin: 0 auto; }
 .phone {
-  width: 220px; border-radius: 34px; padding: 8px; background: var(--glass);
+  width: 220px; margin: 0; border-radius: 34px; padding: 8px; background: var(--glass);
   border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
