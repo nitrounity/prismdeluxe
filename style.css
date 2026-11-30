@@ -84,7 +84,12 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 
 /* ---------- screens ---------- */
 .screens { padding: 40px 0 20px; }
-.rail { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; max-width: 720px; margin: 0 auto; }
+.rail { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.rail .phone { width: 180px; border-radius: 30px; padding: 7px; }
+.rail .phone img { border-radius: 24px; }
+.phone.wide { width: min(100%, 820px); margin: 76px auto 0; border-radius: 30px; }
+.phone.wide img { border-radius: 23px; }
+.phone.wide:hover { transform: translateY(-6px); }
 .phone {
   width: 220px; margin: 0; border-radius: 34px; padding: 8px; background: var(--glass);
   border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
@@ -93,7 +98,7 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 .phone:hover { transform: translateY(-8px) rotate(-1deg); }
 .phone img { display: block; width: 100%; border-radius: 27px; }
 .phone figcaption { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 10px 0 4px; }
-.rail .phone:nth-child(3n+2) { margin-top: 36px; margin-bottom: -36px; }
+.rail .phone:nth-child(even) { margin-top: 36px; margin-bottom: -36px; }
 
 /* ---------- features ---------- */
 section h2.section { text-align: center; font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 80px 0 10px; letter-spacing: -0.01em; }
@@ -154,6 +159,7 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 @media (max-width: 640px) {
   nav.top .links { gap: 14px; font-size: 0.9rem; }
   .hero { padding-top: 64px; }
-  .phone { width: 46%; }
-  .rail .phone:nth-child(3n+2) { margin-top: 0; margin-bottom: 0; }
+  .rail .phone { width: 46%; }
+  .rail .phone:nth-child(even) { margin-top: 0; margin-bottom: 0; }
+  .phone.wide { margin-top: 28px; }
 }
