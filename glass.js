@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const shared = { snapshot: 'body', resolution: 2, zIndex: 50, reveal: 'fade', shadow: true };
 
   const lensIn = (host) => {
+    // keep the pill's own text out of the picture it refracts
+    host.setAttribute('data-liquid-ignore', '');
     const lens = document.createElement('div');
     lens.className = 'lens';
     host.prepend(lens);
