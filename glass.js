@@ -13,10 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // saturation and the whisper of white are CSS on the lens (style.css),
   // since liquidGL's tint can only darken.
   const APP_GLASS = {
-    refraction: 0.02,
+    // fractions of the pill's height (patched liquidGL; see its header)
+    refraction: 0.06,
     aberration: 0.15,
-    bevelDepth: 0.24,
-    bevelWidth: 0.26,
+    bevelDepth: 0.35,
+    bevelWidth: 0.24,
     frost: 4,
     magnify: 1,
     tint: null,

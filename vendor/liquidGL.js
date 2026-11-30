@@ -8,7 +8,9 @@
  *
  * Modified for Prism Deluxe: the frost blur samples an even golden-angle
  * spiral instead of random jitter (both shaders), to remove the grain; and
- * the page rasteriser paints gradient text (background-clip: text).
+ * the page rasteriser paints gradient text (background-clip: text); and the
+ * refraction offset is a fraction of the lens's short side rather than of the
+ * whole snapshot (both shaders).
  */
 
 (() => {
@@ -3099,7 +3101,12 @@
             );
             if (length(gradient) > 0.0001) refractDir = normalize(mix(refractDir, normalize(gradient), min(length(p_px - originalPoint), 1.0)));
           }
-          vec2 offset = refractDir * offsetAmt * centreBlend;
+          // Prism Deluxe change: the offset is a fraction of the lens's short
+          // side, not of the whole snapshot. With a full-page snapshot the
+          // stock offset reached hundreds of pixels away and was stretched by
+          // the page's aspect ratio.
+          float lensShort = min(abs(u_bounds.z) * u_textureResolution.x, abs(u_bounds.w) * u_textureResolution.y);
+          vec2 offset = refractDir * offsetAmt * centreBlend * lensShort / u_textureResolution;
 
           float tiltRefractionScale = 0.05;
           vec2 tiltOffset = vec2(tan(radians(u_tiltY)), -tan(radians(u_tiltX))) * tiltRefractionScale;
@@ -3880,7 +3887,10 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
     );
     if (length(gradient) > 0.0001) { refractDir = normalize(mix(refractDir, normalize(gradient), min(length(p_px - originalPoint), 1.0))); }
   }
-  let offset = refractDir * offsetAmt * centreBlend;
+  // Prism Deluxe change: the offset is a fraction of the lens's short side,
+  // not of the whole snapshot (see the GLSL shader).
+  let lensShort = min(abs(u.bounds.z) * u.textureResolution.x, abs(u.bounds.w) * u.textureResolution.y);
+  let offset = refractDir * offsetAmt * centreBlend * lensShort / u.textureResolution;
 
   let tiltRefractionScale = 0.05;
   let deg2rad = 0.017453292519943295;
