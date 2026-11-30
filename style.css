@@ -29,14 +29,18 @@ a:hover { text-decoration: underline; }
 .narrow { max-width: 720px; }
 
 /* ---------- nav ---------- */
+/* A floating glass pill; liquidGL turns it into real refracting glass
+   (glass.js), and this frosted style is the fallback. */
 nav.top {
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 12px; z-index: 50;
+  width: calc(100% - 24px); max-width: 1000px; margin: 12px auto 0;
+  border-radius: 999px;
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  background: rgba(7, 7, 15, 0.55);
-  border-bottom: 1px solid var(--line);
+  background: rgba(14, 14, 30, 0.55);
+  border: 1px solid var(--line);
 }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 22px 0 12px; max-width: none; }
 nav.top .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
 nav.top .brand img { width: 32px; height: 32px; border-radius: 8px; }
 nav.top .links { display: flex; gap: 22px; font-size: 0.95rem; }
@@ -71,7 +75,23 @@ nav.top .links a:hover { color: var(--text); text-decoration: none; }
 }
 .btn:hover { text-decoration: none; transform: translateY(-2px); background: var(--glass-hi); }
 .btn.primary { background: linear-gradient(135deg, #1a8cff, #0726d6); border-color: rgba(255,255,255,0.18); box-shadow: 0 10px 30px rgba(10, 75, 240, 0.35); }
-.soon { display: block; margin-top: 16px; color: var(--muted); font-size: 0.9rem; }
+/* floating Coming soon pill, glassed by liquidGL */
+.float-cta {
+  position: fixed; left: 0; right: 0; bottom: 22px; z-index: 50;
+  width: max-content; margin: 0 auto; padding: 14px 26px 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 999px; font-weight: 600; color: #fff; letter-spacing: 0.01em;
+  background: rgba(30, 90, 240, 0.45); border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 14px 40px rgba(10, 60, 240, 0.35);
+  text-shadow: 0 1px 8px rgba(0, 20, 80, 0.45);
+}
+.float-cta .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #7dffb6;
+  box-shadow: 0 0 10px #7dffb6; animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+body:has(.float-cta) footer { padding-bottom: 100px; }
 
 /* stars that sweep across the hero, like the app's Game Paused prompt */
 .stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -158,6 +178,9 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
   nav.top .links { gap: 14px; font-size: 0.9rem; }
+  nav.top .wrap { padding: 0 16px 0 10px; }
+  nav.top .brand { font-size: 0.95rem; }
+  .float-cta { bottom: 16px; padding: 12px 20px 12px 16px; font-size: 0.95rem; }
   .hero { padding-top: 64px; }
   .rail .phone { width: 46%; }
   .rail .phone:nth-child(even) { margin-top: 0; margin-bottom: 0; }

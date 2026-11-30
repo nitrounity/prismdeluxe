@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <nav class="top">
@@ -28,7 +28,7 @@
   </nav>
 
   <header class="hero">
-    <div class="stars" id="stars"></div>
+    <div class="stars" id="stars" data-liquid-ignore></div>
     <div class="wrap">
       <div class="icon-wrap"><img src="icon.png" alt="Prism Deluxe icon"></div>
       <h1>Prism Deluxe</h1>
@@ -37,9 +37,10 @@
         <a class="btn primary" href="#features">See what's inside</a>
         <a class="btn" href="privacy.html">Privacy first</a>
       </div>
-      <div class="soon">Coming soon to Google Play</div>
     </div>
   </header>
+
+  <div class="float-cta"><span class="dot"></span>Coming soon to Google Play</div>
 
   <section class="screens">
     <div class="wrap">
@@ -128,5 +129,7 @@
       }
     }
   </script>
+  <script src="vendor/liquidGL.js" defer></script>
+  <script src="glass.js" defer></script>
 </body>
 </html>
