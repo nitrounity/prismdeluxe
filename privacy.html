@@ -6,22 +6,19 @@
   <title>Privacy Policy · Prism Deluxe</title>
   <meta name="description" content="How Prism Deluxe handles your data.">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
-  <nav class="top">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="icon.png" alt="">Prism Deluxe</a>
-      <div class="links">
-        <a href="./#features">Features</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="https://github.com/nitrounity/prismdeluxe/issues">Support</a>
-      </div>
+  <nav class="wrap top" aria-label="Main">
+    <a class="brand" href="./"><img src="icon.png" width="38" height="38" alt="">Prism Deluxe</a>
+    <div class="links">
+      <a href="./#features">Features</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://github.com/nitrounity/prismdeluxe/issues">Support <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
-  <div class="wrap narrow doc">
+  <main class="wrap doc">
     <h1 class="page">Privacy Policy</h1>
     <p class="updated">Last updated November 30, 2026</p>
 
@@ -71,15 +68,10 @@
     <h2>Contact</h2>
     <p>Questions about this policy or the app can be raised on the <a href="https://github.com/nitrounity/prismdeluxe/issues">Prism Deluxe support page</a>.</p>
 
-    <footer>
-      <span>© 2026 NitroUnity</span>
-      <div class="links">
-        <a href="./">Home</a>
-        <a href="https://github.com/nitrounity/prismdeluxe/issues">Contact and support</a>
-      </div>
-    </footer>
-  </div>
-  <script src="vendor/liquidGL.js?v=5" defer></script>
-  <script src="glass.js?v=12" defer></script>
+  </main>
+  <footer class="wrap footline">
+    <span>&copy; 2026 NitroUnity</span>
+    <div class="links"><a href="./">Home</a><a href="https://github.com/nitrounity/prismdeluxe/issues">Support</a></div>
+  </footer>
 </body>
 </html>
